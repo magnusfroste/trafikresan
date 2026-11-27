@@ -48,12 +48,7 @@
     if (!S.ljud || !text) return;
     try { if (window.__rost && window.__rost(text)) return; } catch (e) {}
     try {
-      if ('speechSynthesis' in window) {
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'sv-SE'; u.rate = 0.95; u.pitch = 1.05;
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(u);
-      }
+      
     } catch (e) {}
   }
 
@@ -652,7 +647,7 @@
     this.setAttribute('aria-pressed', String(S.ljud));
     this.setAttribute('aria-label', S.ljud ? 'Stäng av ljudet' : 'Sätt på ljudet');
     if (!S.ljud) {
-      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+      try { if (window.__rostStopp) window.__rostStopp(); } catch (e) {}
       try { window.__rostStopp && window.__rostStopp(); } catch (e) {}
       spår('sound_off');
     }
