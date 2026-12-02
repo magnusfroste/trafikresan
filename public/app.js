@@ -168,11 +168,16 @@
   function reflexikon(c, x, y, s) {
     c.save(); c.translate(x, y); c.scale(s, s);
     c.fillStyle = 'rgba(242,176,30,.35)';
-    c.beginPath(); c.arc(0, 0, 40, 0, 7); c.fill();
+    c.beginPath(); c.arc(0, 6, 40, 0, 7); c.fill();
+    c.strokeStyle = '#2E2A26'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(0, -14); c.lineTo(0, -36); c.stroke();
+    c.fillStyle = '#6E6E6A'; rr(c, -5, -44, 10, 10, 3); c.fill();
     c.fillStyle = '#F2B01E';
-    c.beginPath(); c.arc(0, 0, 20, 0, 7); c.fill();
+    c.beginPath(); c.arc(0, 6, 20, 0, 7); c.fill();
+    c.strokeStyle = '#C98A10'; c.lineWidth = 2;
+    for (var a = 0; a < 6; a++) { c.beginPath(); c.moveTo(0, 6); c.lineTo(Math.cos(a * Math.PI / 3) * 20, 6 + Math.sin(a * Math.PI / 3) * 20); c.stroke(); }
     c.fillStyle = '#fff';
-    c.beginPath(); c.arc(-6, -6, 6, 0, 7); c.fill();
+    c.beginPath(); c.arc(-7, -1, 5, 0, 7); c.fill();
     c.restore();
   }
 
@@ -221,11 +226,21 @@
     } else if (sc === 'cykel') {
       cykel(ctx, W * 0.68, H * 0.82, W / 900 * 1.5);
       kotte(ctx, W * 0.26, H * 0.95, W / 900 * 0.78, 'tanker');
-      ctx.save(); ctx.globalAlpha = .9;
-      ctx.fillStyle = '#F2B01E';
-      ctx.beginPath(); ctx.arc(W * 0.50, H * 0.34, H * 0.07, 0, 7); ctx.fill();
-      ctx.fillStyle = '#7E4B27';
-      ctx.beginPath(); ctx.arc(W * 0.50, H * 0.34, H * 0.05, Math.PI, 0); ctx.fill();
+      ctx.save();
+      var tx = W * 0.50, ty = H * 0.34, tr = H * 0.11;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(tx, ty, tr, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(tx - tr * 1.05, ty + tr * 1.05, tr * 0.22, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(tx - tr * 1.5, ty + tr * 1.6, tr * 0.13, 0, 7); ctx.fill();
+      ctx.fillStyle = '#1F6FB2';
+      ctx.beginPath(); ctx.arc(tx, ty + tr * 0.25, tr * 0.62, Math.PI, 0); ctx.fill();
+      ctx.fillRect(tx - tr * 0.72, ty + tr * 0.2, tr * 1.44, tr * 0.16);
+      ctx.strokeStyle = '#DCEEF7'; ctx.lineWidth = Math.max(2, tr * 0.1);
+      ctx.beginPath(); ctx.arc(tx, ty + tr * 0.25, tr * 0.4, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      ctx.strokeStyle = '#2E2A26'; ctx.lineWidth = Math.max(2, tr * 0.06);
+      ctx.beginPath(); ctx.moveTo(tx - tr * 0.5, ty + tr * 0.36); ctx.quadraticCurveTo(tx - tr * 0.45, ty + tr * 0.75, tx, ty + tr * 0.78);
+      ctx.quadraticCurveTo(tx + tr * 0.45, ty + tr * 0.75, tx + tr * 0.5, ty + tr * 0.36); ctx.stroke();
+      ctx.fillStyle = '#2E2A26'; ctx.fillRect(tx - tr * 0.08, ty + tr * 0.72, tr * 0.16, tr * 0.12);
       ctx.restore();
     } else if (sc === 'parkerad') {
       bil(ctx, W * 0.55, H * 0.635, W / 900 * 0.72, '#7C8B96', false);
@@ -253,10 +268,18 @@
       rr(ctx, W * 0.18, H * 0.18, W * 0.64, H * 0.74, 24); ctx.fill();
       ctx.fillStyle = '#7C8B96';
       rr(ctx, W * 0.18, H * 0.18, W * 0.64, H * 0.14, 24); ctx.fill();
+      ctx.fillStyle = '#E4EEF4';
+      rr(ctx, W * 0.21, H * 0.36, W * 0.13, H * 0.22, 12); ctx.fill();
+      rr(ctx, W * 0.66, H * 0.36, W * 0.13, H * 0.22, 12); ctx.fill();
+      ctx.fillStyle = '#8A9AA5';
+      rr(ctx, W * 0.37, H * 0.36, W * 0.26, H * 0.56, 20); ctx.fill();
+      ctx.fillStyle = '#6E7E89';
+      rr(ctx, W * 0.33, H * 0.80, W * 0.34, H * 0.12, 12); ctx.fill();
       kotte(ctx, W * 0.50, H * 0.78, W / 900 * 1.0, 'tanker');
       ctx.strokeStyle = '#2E2A26'; ctx.lineWidth = 8; ctx.setLineDash([14, 9]);
       ctx.beginPath(); ctx.moveTo(W * 0.30, H * 0.36); ctx.lineTo(W * 0.62, H * 0.86); ctx.stroke();
       ctx.setLineDash([]);
+      ctx.fillStyle = '#C4453C'; rr(ctx, W * 0.60, H * 0.83, W * 0.04, H * 0.06, 4); ctx.fill();
     } else if (sc === 'buss') {
       buss(ctx, W * 0.62, hy + H * 0.02, W / 900 * 0.95);
       kotte(ctx, W * 0.16, H * 0.95, W / 900 * 0.72, 'tanker');
@@ -346,12 +369,33 @@
     else if (typ === 'mork') { c.fillStyle = '#3A3A38'; c.beginPath(); c.arc(0, 4, 26, 0, 7); c.fill(); c.fillStyle = '#6E6E6A'; c.beginPath(); c.arc(-9, 0, 4, 0, 7); c.fill(); c.beginPath(); c.arc(9, 0, 4, 0, 7); c.fill(); }
     else if (typ === 'mobil') { c.fillStyle = '#2E2A26'; rr(c, -18, -32, 36, 64, 7); c.fill(); c.fillStyle = '#9FD8F5'; rr(c, -14, -27, 28, 50, 4); c.fill(); }
     else if (typ === 'vag') { c.fillStyle = '#8B8B88'; rr(c, -60, -22, 120, 44, 6); c.fill(); c.fillStyle = '#F2EEE4'; for (var j = 0; j < 3; j++) c.fillRect(-46 + j * 34, -3, 20, 6); }
-    else if (typ === 'balte') { c.fillStyle = '#7C8B96'; rr(c, -30, -6, 60, 34, 8); c.fill(); c.strokeStyle = '#2E2A26'; c.lineWidth = 7; c.beginPath(); c.moveTo(-26, -4); c.lineTo(26, 26); c.stroke(); }
-    else if (typ === 'losa') { c.fillStyle = '#7C8B96'; rr(c, -30, -6, 60, 34, 8); c.fill(); c.strokeStyle = '#B9BEC2'; c.lineWidth = 7; c.beginPath(); c.moveTo(-30, -20); c.lineTo(-30, 0); c.stroke(); }
-    else if (typ === 'parkerad') { c.fillStyle = '#7C8B96'; rr(c, -66, -18, 54, 36, 8); c.fill(); c.fillStyle = '#5C6B76'; rr(c, 12, -18, 54, 36, 8); c.fill(); c.strokeStyle = '#C4453C'; c.lineWidth = 6; c.beginPath(); c.moveTo(-6, -34); c.lineTo(-6, 34); c.stroke(); }
+    else if (typ === 'balte' || typ === 'losa') {
+      // a car seat with a child in it, seen from the front
+      c.fillStyle = '#7C8B96'; rr(c, -30, -40, 60, 70, 12); c.fill();
+      c.fillStyle = '#5C6B76'; rr(c, -38, 14, 76, 20, 8); c.fill();
+      c.fillStyle = '#F2C9A0'; c.beginPath(); c.arc(0, -20, 12, 0, 7); c.fill();
+      c.fillStyle = '#1F6FB2'; rr(c, -16, -8, 32, 28, 8); c.fill();
+      if (typ === 'balte') {
+        c.strokeStyle = '#2E2A26'; c.lineWidth = 6;
+        c.beginPath(); c.moveTo(-14, -8); c.lineTo(16, 20); c.moveTo(-16, 18); c.lineTo(16, 18); c.stroke();
+        c.fillStyle = '#C4453C'; rr(c, 12, 12, 12, 12, 3); c.fill();
+      } else {
+        c.strokeStyle = '#2E2A26'; c.lineWidth = 6;
+        c.beginPath(); c.moveTo(-34, -30); c.lineTo(-34, 10); c.stroke();
+        c.fillStyle = '#B9BEC2'; rr(c, -40, 8, 12, 12, 3); c.fill();
+      }
+    }
+    else if (typ === 'parkerad') { bil(c, -40, 8, 0.36, '#7C8B96', false); bil(c, 40, 8, 0.36, '#5C6B76', false); c.strokeStyle = '#C4453C'; c.lineWidth = 6; c.beginPath(); c.moveTo(-6, -34); c.lineTo(-6, 34); c.stroke(); }
     else if (typ === 'overgang') { c.fillStyle = '#8B8B88'; rr(c, -62, -30, 124, 60, 8); c.fill(); c.fillStyle = '#F6F4EF'; for (var k = 0; k < 5; k++) c.fillRect(-52 + k * 22, -24, 12, 48); }
-    else if (typ === 'bussfram') { c.fillStyle = '#2F7FA8'; rr(c, -34, -34, 68, 68, 8); c.fill(); c.fillStyle = '#DCEEF7'; rr(c, -24, -24, 48, 22, 4); c.fill(); c.fillStyle = '#F2EEE4'; c.beginPath(); c.moveTo(0, 30); c.lineTo(-14, 12); c.lineTo(14, 12); c.closePath(); c.fill(); }
-    else if (typ === 'bussvanta') { c.fillStyle = '#2F7FA8'; rr(c, -56, -30, 72, 58, 8); c.fill(); c.fillStyle = '#DCEEF7'; rr(c, -48, -22, 56, 18, 4); c.fill(); gubbe(46, '#3E8E5A', false); }
+    else if (typ === 'bussfram') {
+      // the bus from the front, a child walking out in front of it
+      c.fillStyle = '#2E2A26'; rr(c, -30, 22, 12, 12, 3); c.fill(); rr(c, 18, 22, 12, 12, 3); c.fill();
+      c.fillStyle = '#2F7FA8'; rr(c, -34, -36, 68, 62, 8); c.fill();
+      c.fillStyle = '#DCEEF7'; rr(c, -26, -28, 52, 24, 4); c.fill();
+      c.fillStyle = '#F7E08A'; c.beginPath(); c.arc(-22, 14, 5, 0, 7); c.fill(); c.beginPath(); c.arc(22, 14, 5, 0, 7); c.fill();
+      gubbe(0, '#C4453C', true);
+    }
+    else if (typ === 'bussvanta') { c.fillStyle = '#2F7FA8'; rr(c, -56, -30, 72, 54, 8); c.fill(); c.fillStyle = '#DCEEF7'; rr(c, -48, -22, 56, 18, 4); c.fill(); c.fillStyle = '#2E2A26'; c.beginPath(); c.arc(-38, 24, 8, 0, 7); c.fill(); c.beginPath(); c.arc(-2, 24, 8, 0, 7); c.fill(); gubbe(46, '#3E8E5A', false); }
     else if (typ === 'cykla') { cykel(c, -14, 14, 1.0); gubbe(6, '#C4453C', false); }
     else if (typ === 'leda') { cykel(c, 16, 16, 0.95); gubbe(-34, '#3E8E5A', false); }
     else if (typ === 'boll') { c.fillStyle = '#D9534F'; c.beginPath(); c.arc(-24, 16, 20, 0, 7); c.fill(); gubbe(30, '#C4453C', true); }
