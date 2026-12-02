@@ -52,49 +52,10 @@
     } catch (e) {}
   }
 
-  /* ---------------- Kotten (SVG) ---------------- */
+  /* ---------------- Kotten – Skolappar's official pictures (kotten/*.svg) ---------------- */
   function kottenSVG(mood) {
-    var ögaV, ögaH, mun, armar;
-    if (mood === 'glad') {
-      ögaV = '<circle cx="52" cy="52" r="7.5" fill="#fff"/><circle cx="53.5" cy="53" r="3.6" fill="#2E2A26"/>';
-      ögaH = '<circle cx="70" cy="52" r="7.5" fill="#fff"/><circle cx="68.5" cy="53" r="3.6" fill="#2E2A26"/>';
-      mun = '<path d="M54 63 q8 9 16 0" stroke="#2E2A26" stroke-width="3" fill="none" stroke-linecap="round"/>';
-      armar = '<path d="M32 88 q-12 -8 -14 -18" stroke="#7E4B27" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-              '<path d="M88 88 q12 -8 14 -18" stroke="#7E4B27" stroke-width="6" fill="none" stroke-linecap="round"/>';
-    } else if (mood === 'orolig') {
-      ögaV = '<circle cx="52" cy="53" r="7" fill="#fff"/><circle cx="54" cy="54" r="3.4" fill="#2E2A26"/>';
-      ögaH = '<circle cx="70" cy="53" r="7" fill="#fff"/><circle cx="68" cy="54" r="3.4" fill="#2E2A26"/>';
-      mun = '<ellipse cx="61" cy="66" rx="4.5" ry="5" fill="#2E2A26" opacity=".8"/>';
-      armar = '<path d="M34 92 q-10 4 -12 12" stroke="#7E4B27" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-              '<path d="M86 92 q10 4 12 12" stroke="#7E4B27" stroke-width="6" fill="none" stroke-linecap="round"/>';
-    } else if (mood === 'firar') {
-      ögaV = '<path d="M45 53 q7 -8 14 0" stroke="#2E2A26" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
-      ögaH = '<path d="M63 53 q7 -8 14 0" stroke="#2E2A26" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
-      mun = '<path d="M52 62 q9 12 18 0" stroke="#2E2A26" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
-      armar = '<path d="M30 82 q-14 -14 -10 -26" stroke="#7E4B27" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-              '<path d="M90 82 q14 -14 10 -26" stroke="#7E4B27" stroke-width="6" fill="none" stroke-linecap="round"/>';
-    } else if (mood === 'tanker') {
-      ögaV = '<circle cx="52" cy="52" r="7" fill="#fff"/><circle cx="55" cy="50" r="3.4" fill="#2E2A26"/>';
-      ögaH = '<circle cx="70" cy="52" r="7" fill="#fff"/><circle cx="73" cy="50" r="3.4" fill="#2E2A26"/>';
-      mun = '<path d="M55 65 h11" stroke="#2E2A26" stroke-width="3" stroke-linecap="round"/>';
-      armar = '<path d="M34 92 q-8 6 -6 14" stroke="#7E4B27" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-              '<path d="M86 92 q10 -2 12 -10" stroke="#7E4B27" stroke-width="6" fill="none" stroke-linecap="round"/>';
-    } else {
-      ögaV = '<circle cx="52" cy="52" r="7.5" fill="#fff"/><circle cx="53" cy="53" r="3.6" fill="#2E2A26"/>';
-      ögaH = '<circle cx="70" cy="52" r="7.5" fill="#fff"/><circle cx="69" cy="53" r="3.6" fill="#2E2A26"/>';
-      mun = '<path d="M55 64 q6 6 12 0" stroke="#2E2A26" stroke-width="3" fill="none" stroke-linecap="round"/>';
-      armar = '<path d="M33 92 q-9 4 -10 11" stroke="#7E4B27" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-              '<path d="M87 92 q9 4 10 11" stroke="#7E4B27" stroke-width="6" fill="none" stroke-linecap="round"/>';
-    }
-    return '<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      '<ellipse cx="60" cy="104" rx="31" ry="33" fill="' + P.kotte + '"/>' +
-      '<path d="M33 96 q27 12 54 0 M31 108 q29 13 58 0 M35 120 q25 11 50 0" stroke="' + P.kotteMörk + '" stroke-width="2.4" fill="none" opacity=".55" stroke-linecap="round"/>' +
-      armar +
-      '<circle cx="60" cy="52" r="26" fill="' + P.kotte + '"/>' +
-      '<path d="M40 34 q20 -12 40 0" stroke="' + P.kotteMörk + '" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>' +
-      ögaV + ögaH + mun +
-      '<path d="M52 78 q8 6 16 0" stroke="' + P.kotteMörk + '" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>' +
-      '</svg>';
+    var bild = { glad: 'hej', firar: 'jublar' }[mood] || 'hej';
+    return '<img src="kotten/' + bild + '.svg" alt="" width="120" height="120">';
   }
 
   document.getElementById('startkotte').innerHTML = kottenSVG('glad');
@@ -152,32 +113,23 @@
     c.restore();
   }
 
+  /* Kotten in the scenes: Skolappar's official pictures, drawn onto the board */
+  var KOTTEN_BILD = {};
+  ['hej-utan', 'vantar-utan', 'forsok-utan'].forEach(function (namn) {
+    var im = new Image();
+    im.onload = function () { if (S.lista.length) rita(); };
+    // the file has only a viewBox: give it a size so every browser can draw it on a canvas
+    fetch('kotten/' + namn + '.svg').then(function (r) { return r.text(); }).then(function (t) {
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t.replace('<svg ', '<svg width="240" height="240" '));
+    }).catch(function () { /* the scene works without her */ });
+    KOTTEN_BILD[namn] = im;
+  });
+
   function kotte(c, x, y, s, mood) {
-    c.save(); c.translate(x, y); c.scale(s, s);
-    c.fillStyle = P.kotte;
-    c.beginPath(); c.ellipse(0, 0, 30, 33, 0, 0, 7); c.fill();
-    c.strokeStyle = P.kotteMörk; c.globalAlpha = .5; c.lineWidth = 2.4;
-    for (var i = 0; i < 3; i++) {
-      c.beginPath(); c.moveTo(-26, -8 + i * 12); c.quadraticCurveTo(0, 4 + i * 12, 26, -8 + i * 12); c.stroke();
-    }
-    c.globalAlpha = 1;
-    c.fillStyle = P.kotte;
-    c.beginPath(); c.arc(0, -48, 25, 0, 7); c.fill();
-    // ögon
-    c.fillStyle = '#fff';
-    c.beginPath(); c.arc(-9, -52, 7.4, 0, 7); c.fill();
-    c.beginPath(); c.arc(9, -52, 7.4, 0, 7); c.fill();
-    c.fillStyle = '#2E2A26';
-    var dx = mood === 'tanker' ? 2.2 : 1.2;
-    c.beginPath(); c.arc(-9 + dx, -51, 3.5, 0, 7); c.fill();
-    c.beginPath(); c.arc(9 + dx, -51, 3.5, 0, 7); c.fill();
-    c.strokeStyle = '#2E2A26'; c.lineWidth = 2.8; c.lineCap = 'round';
-    c.beginPath();
-    if (mood === 'glad' || mood === 'firar') c.arc(0, -44, 8, 0.15 * Math.PI, 0.85 * Math.PI);
-    else if (mood === 'orolig') { c.ellipse(0, -41, 4, 4.4, 0, 0, 7); }
-    else c.moveTo(-5, -42), c.lineTo(5, -42);
-    c.stroke();
-    c.restore();
+    var im = KOTTEN_BILD[mood === 'orolig' ? 'forsok-utan' : mood === 'tanker' ? 'vantar-utan' : 'hej-utan'];
+    if (!im.complete || !im.naturalWidth) return;
+    var h = 112 * s;   // as tall as the old figure, feet on the same line
+    c.drawImage(im, x - h / 2, y + 33 * s - h, h, h);
   }
 
   function zebra(c, x1, x2, y1, y2) {
